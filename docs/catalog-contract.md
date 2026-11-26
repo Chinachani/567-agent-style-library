@@ -45,7 +45,9 @@ Vetta 原始 `version`、`order`、`tags`、`collectedAt`、`assets` 等可选�
 }
 ```
 
-`bytes` 为真实 UTF-8 或二进制字节数（示例仅展示形状，实际字节数由同步器计算）。`path` 相对用户项目参考资料目录，禁止绝对路径、反斜杠、空段、`.`/`..`、百分号编码、查询串和 fragment。`role` 可以是 `spec`、`theme`、`demo`、`cover`、`preview`；许可/署名资源没有 role。内联文本不超过 64 KiB，主题不超过 32 KiB；规范不带 YAML frontmatter，由客户端落盘时添加。CSS 配色允许经过严格校验的 3/6 位 hex 或 `rgba(r,g,b,a)`，保留玻璃风格的透明度。
+`bytes` 为真实 UTF-8 或二进制字节数（示例仅展示形状，实际字节数由同步器计算）。`path` 相对用户项目参考资料目录，禁止绝对路径、反斜杠、空段、`.`/`..`、百分号编码、查询串和 fragment。`role` 可以是 `spec`、`theme`、`demo`、`cover`、`preview`、`package`；许可与署名资源没有 `role`。内联文本不超过 64 KiB，主题不超过 32 KiB。规范不带 YAML frontmatter，由客户端落盘时添加。CSS 配色允许经过严格校验的 3/6 位 hex 或 `rgba(r,g,b,a)`，保留玻璃风格的透明度。
+
+Vetta 的 `.ts`、`.tsx` 集成示例保留原始内容与路径，只允许作为 `integration/` 下无 `role` 的内联文本。同步器不构建或执行这些文件；画廊继续使用有对应 `role` 的演示和封面资源。
 
 二进制资源形状：
 

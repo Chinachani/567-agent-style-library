@@ -32,7 +32,9 @@
       "oneOf": [
         {"required": ["content"], "properties": {"encoding": {"const": "text"}, "content": {"type": "string", "minLength": 1, "maxLength": 65536}}},
         {"required": ["url"], "properties": {"encoding": {"const": "binary"}, "url": {"allOf": [{"$ref": "#/$defs/path"}, {"pattern": "^assets/(vetta|stylekit)/"}]}}}
-      ]
+      ],
+      "if": {"properties": {"path": {"pattern": "\\.[tT][sS][xX]?$"}}},
+      "then": {"properties": {"path": {"pattern": "^integration/"}, "encoding": {"const": "text"}}, "not": {"required": ["role"]}}
     },
     "template": {
       "type": "object",

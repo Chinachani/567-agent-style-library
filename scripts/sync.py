@@ -29,6 +29,7 @@ MAX_ENTRIES = 1000
 MAX_FILE = 8 * 1024 * 1024
 MAX_CATALOG = 32 * 1024 * 1024
 STATIC = {".md", ".txt", ".css", ".html", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".woff", ".woff2"}
+INTEGRATION_SOURCE = {".ts", ".tsx"}
 LICENSE_URLS = {"MIT": "https://opensource.org/license/mit", "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/"}
 
 
@@ -44,14 +45,21 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def safe_path(value):
+def safe_path(value, *, encoding=None, role=None):
     if not isinstance(value, str) or len(value) > 200 or not value:
         raise SyncError("Invalid resource path")
     # Percent-encoded traversal is also unsafe when the same path becomes a URL.
     if any(c in value for c in "\\%?#:") or any(ord(c) < 32 or ord(c) == 127 for c in value) or any(x in {"", ".", ".."} for x in value.split("/")):
         raise SyncError("Unsafe resource path")
-    if Path(value).suffix.lower() not in STATIC:
-        raise SyncError("Only static style resources are accepted")
+    suffix = Path(value).suffix.lower()
+    if suffix in INTEGRATION_SOURCE:
+        # Preserve Vetta integration examples as inline reference text only.
+        # They must never become a binary download or a gallery preview.
+        if encoding == "text" and role is None and value.startswith("integration/"):
+            return value
+        raise SyncError(f"Integration source must be role-free inline text under integration/: {value!r}")
+    if suffix not in STATIC:
+        raise SyncError(f"Unsupported style resource: {value!r}")
     return value
 
 
@@ -130,7 +138,7 @@ def mit_license(repo, rev, fetch):
 def text_resource(path, content, role=None):
     if not isinstance(content, str) or len(content.encode()) > 64 * 1024:
         raise SyncError("Text resource exceeds client contract")
-    return {"path": safe_path(path), "encoding": "text", "content": content, "bytes": len(content.encode()), **({"role": role} if role else {})}
+    return {"path": safe_path(path, encoding="text", role=role), "encoding": "text", "content": content, "bytes": len(content.encode()), **({"role": role} if role else {})}
 
 
 def notice(entry, repository):
@@ -194,7 +202,14 @@ def validate_templates(entries):
         for resource in resources:
             if not isinstance(resource, dict):
                 raise SyncError("Invalid resource")
-            path = safe_path(resource.get("path"))
+            encoding = resource.get("encoding")
+            role = resource.get("role")
+            if encoding == "text":
+                path = text_resource(resource.get("path"), resource.get("content"), role)["path"]
+            elif encoding == "binary":
+                path = safe_path(resource.get("path"))
+            else:
+                raise SyncError("Invalid encoding")
             if path in paths:
                 raise SyncError("Duplicate resource path")
             paths.add(path)
@@ -204,10 +219,6 @@ def validate_templates(entries):
                 if resource["role"] in roles:
                     raise SyncError("Duplicate required role")
                 roles[resource["role"]] = resource
-            if resource.get("encoding") == "text":
-                text_resource(path, resource.get("content"))
-            elif resource.get("encoding") != "binary":
-                raise SyncError("Invalid encoding")
         spec = roles.get("spec", {}).get("content", "")
         theme = roles.get("theme", {}).get("content", "")
         if not spec.strip() or spec.startswith("---\n") or spec.startswith("---\r\n") or "@theme" not in theme or len(theme.encode()) > 32 * 1024:
@@ -252,7 +263,6 @@ def import_vetta(fetch=download, resolve=revision):
         if entry["license"] == "CC-BY-4.0":
             licenses = f"This entry is licensed CC-BY-4.0: {LICENSE_URLS['CC-BY-4.0']}\n\nRepository contribution notice:\n\n" + licenses
         for resource in entry["resources"]:
-            safe_path(resource["path"])
             if resource["encoding"] == "binary":
                 data = fetch(canonical_binary(resource.get("url"), VETTA, rev))
                 asset_path = f"assets/vetta/{entry['slug']}/{resource['path']}"

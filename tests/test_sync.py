@@ -38,6 +38,46 @@ def failed():
 
 
 class UpstreamContractTests(unittest.TestCase):
+    def test_vetta_text_reference_resources_are_imported(self):
+        entry = template("ios-liquid-glass")
+        sources = {
+            "integration/src/App.tsx": 'export default function App() { return <h1>液态玻璃</h1> }\n',
+            "integration/vite.config.ts": "export default {}\n",
+        }
+        entry["resources"].extend({"path": path, "encoding": "text", "content": content, "bytes": len(content)}
+                                  for path, content in sources.items())
+
+        def fetch(url, limit=sync.MAX_FILE):
+            if url.endswith("/.vetta/design-templates.json"):
+                return sync.json_bytes({"schemaVersion": 1, "templates": [entry]})
+            self.assertTrue(url.endswith("/LICENSE"), url)
+            return MIT.encode()
+
+        data = sync.import_vetta(fetch, lambda _: REV)
+        resources = {r["path"]: r for r in data["templates"][0]["resources"]}
+        for path, content in sources.items():
+            self.assertEqual(resources[path], {"path": path, "encoding": "text", "content": content, "bytes": len(content.encode())})
+        self.assertEqual(data["assets"], {})
+
+    def test_vetta_integration_source_must_be_safe_inline_reference_text(self):
+        for overrides in (
+            {"path": "src/App.tsx"},
+            {"path": "integration/../App.tsx"},
+            {"path": "integration/%2e%2e/App.tsx"},
+            {"path": "integration/src/App.js"},
+            {"role": "demo"},
+            {"role": "preview"},
+            {"encoding": "binary", "url": "templates/ios-liquid-glass/integration/src/App.tsx"},
+            {"content": "液" * (64 * 1024 // 3 + 1)},
+        ):
+            with self.subTest(case=overrides.get("path") or overrides.get("role") or overrides.get("encoding") or "oversized"):
+                entry = template()
+                resource = {"path": "integration/src/App.tsx", "encoding": "text", "content": "export default {}"}
+                resource.update(overrides)
+                entry["resources"].append(resource)
+                with self.assertRaises(sync.SyncError):
+                    sync.validate_templates([entry])
+
     def test_vetta_curated_rows_get_repository_provenance(self):
         entry = template()
         entry["origin"] = {"type": "curated", "sourceUrl": "https://example.com/reference"}
