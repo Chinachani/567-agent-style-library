@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import concurrent.futures
 import copy
 import hashlib
@@ -30,6 +31,7 @@ MAX_FILE = 8 * 1024 * 1024
 MAX_CATALOG = 32 * 1024 * 1024
 STATIC = {".md", ".txt", ".css", ".html", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".woff", ".woff2"}
 INTEGRATION_SOURCE = {".ts", ".tsx"}
+EMBEDDED_RASTER_TYPES = {"data:image/png;base64": ".png", "data:image/jpeg;base64": ".jpeg", "data:image/webp;base64": ".webp"}
 LICENSE_URLS = {"MIT": "https://opensource.org/license/mit", "CC-BY-4.0": "https://creativecommons.org/licenses/by/4.0/"}
 
 
@@ -306,14 +308,30 @@ def add_notices(entry, attribution, licenses):
     spec["bytes"] = len(spec["content"].encode())
 
 
+def validate_raster(data, suffix):
+    valid = {".png": data.startswith(b"\x89PNG\r\n\x1a\n"), ".jpg": data.startswith(b"\xff\xd8\xff"), ".jpeg": data.startswith(b"\xff\xd8\xff"), ".gif": data.startswith((b"GIF87a", b"GIF89a")), ".webp": data.startswith(b"RIFF") and data[8:12] == b"WEBP"}
+    if not valid[suffix]:
+        raise SyncError("Image response does not match its declared format")
+
+
+def validate_embedded_raster(value):
+    media_type, separator, payload = value.partition(",")
+    suffix = EMBEDDED_RASTER_TYPES.get(media_type)
+    if not separator or not suffix:
+        raise SyncError("SVG image reference must be a local fragment or embedded PNG, JPEG or WebP")
+    try:
+        data = base64.b64decode(payload, validate=True)
+    except ValueError as error:
+        raise SyncError("Invalid base64 in embedded SVG image") from error
+    validate_raster(data, suffix)
+
+
 def validate_static(data, path):
     if len(data) > MAX_FILE:
         raise SyncError("Static resource too large")
     suffix = Path(path).suffix.lower()
     if suffix in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
-        valid = {".png": data.startswith(b"\x89PNG\r\n\x1a\n"), ".jpg": data.startswith(b"\xff\xd8\xff"), ".jpeg": data.startswith(b"\xff\xd8\xff"), ".gif": data.startswith((b"GIF87a", b"GIF89a")), ".webp": data.startswith(b"RIFF") and data[8:12] == b"WEBP"}
-        if not valid[suffix]:
-            raise SyncError("Image response does not match its declared format")
+        validate_raster(data, suffix)
     if suffix == ".svg":
         # Reject executable/external SVG content instead of silently editing copyrighted art.
         if b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
@@ -322,14 +340,21 @@ def validate_static(data, path):
         if root.tag.split("}")[-1] != "svg":
             raise SyncError("Invalid SVG cover")
         for node in root.iter():
-            if node.tag.split("}")[-1].lower() in {"script", "foreignobject", "animate", "set", "animatemotion", "animatetransform"}:
+            tag = node.tag.split("}")[-1]
+            if tag.lower() in {"script", "foreignobject", "animate", "set", "animatemotion", "animatetransform"}:
                 raise SyncError("Active SVG content is not accepted")
             for key, value in node.attrib.items():
-                key = key.split("}")[-1].lower()
-                if key.startswith("on") or key in {"href", "src"} and not value.startswith("#"):
+                attribute = key.split("}")[-1].lower()
+                if attribute.startswith("on"):
                     raise SyncError("External or active SVG reference")
+                if attribute in {"href", "src"} and not value.startswith("#"):
+                    # Only image elements accept embedded rasters. Other references
+                    # (including use, links and stylesheets) remain fragment-only.
+                    if tag not in {"image", "feImage"} or key not in {"href", "{http://www.w3.org/1999/xlink}href"}:
+                        raise SyncError("External or active SVG reference")
+                    validate_embedded_raster(value)
             text = " ".join(node.attrib.values()) + (node.text or "")
-            if "\\" in node.attrib.get("style", "") or node.tag.split("}")[-1].lower() == "style" and "\\" in (node.text or ""):
+            if "\\" in node.attrib.get("style", "") or tag.lower() == "style" and "\\" in (node.text or ""):
                 raise SyncError("Obfuscated SVG stylesheet")
             urls = re.findall(r"url\(([^)]*)\)", text, re.I)
             if re.search(r"(?:javascript:|@import)", text, re.I) or any(not url.strip(" \t\n\r'\"").startswith("#") for url in urls):

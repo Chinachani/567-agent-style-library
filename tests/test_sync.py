@@ -13,6 +13,7 @@ SPEC.loader.exec_module(sync)
 MIT = "MIT License\nCopyright (c) 2026 Test\nPermission is hereby granted, free of charge\n"
 REV = "a" * 40
 SVG = b'<svg xmlns="http://www.w3.org/2000/svg"><rect fill="url(#paint)"/></svg>'
+EMBEDDED_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2ZkAAAAASUVORK5CYII="
 
 
 def template(key="legacy"):
@@ -207,6 +208,23 @@ class UpstreamContractTests(unittest.TestCase):
         self.assertFalse(any(resource.get("role") == "cover" for resource in data["templates"][0]["resources"]))
         self.assertIn("cover omitted", data["templates"][0]["origin"]["note"])
 
+    def test_stylekit_mirrors_svg_cover_with_embedded_rasters_unchanged(self):
+        value = style("embedded-cover")
+        data = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
+                f'<filter id="paint"><feImage xlink:href="{EMBEDDED_PNG}"/></filter>'
+                f'<image href="{EMBEDDED_PNG}" filter="url(#paint)"/></svg>').encode()
+
+        def fetch(url, limit=sync.MAX_FILE):
+            if url == sync.STYLEKIT_API:
+                return sync.json_bytes({"total": 1, "styles": [value]})
+            return data if url.endswith(".svg") else MIT.encode()
+
+        imported = sync.import_stylekit(fetch, lambda _: REV)
+        path = "assets/stylekit/embedded-cover/cover.svg"
+        cover = next(r for r in imported["templates"][0]["resources"] if r.get("role") == "cover")
+        self.assertEqual(imported["assets"], {path: data})
+        self.assertEqual((cover["url"], cover["bytes"]), (path, len(data)))
+
     def test_literal_parser_accepts_trailing_commas_comments_unicode_and_rejects_code(self):
         parsed = sync.literal_registry('export const stylesMeta: StyleMeta[] = [/* data */{slug: "编辑", colors: {accent: ["#fff",],},},]; // end')
         self.assertEqual(parsed["styles"][0]["slug"], "编辑")
@@ -252,6 +270,19 @@ class UpstreamContractTests(unittest.TestCase):
         for data in (b'<svg><script>alert(1)</script></svg>', b'<svg onload="alert(1)"/>', b'<svg><image href="https://evil.invalid/pixel"/></svg>', b'<svg><style>@import url(https://evil.invalid)</style></svg>', b'<!DOCTYPE svg><svg/>', b'<svg><foreignObject/></svg>'):
             with self.assertRaises(sync.SyncError):
                 sync.validate_static(data, "cover.svg")
+
+    def test_svg_rejects_embedded_non_raster_invalid_data_and_non_image_references(self):
+        for content in (
+            '<image href="data:image/svg+xml;base64,PHN2Zy8+"/>',
+            '<image href="data:image/png;base64,PHN2Zy8+"/>',
+            '<image href="data:image/png;base64,%%%"/>',
+            f'<image href="{EMBEDDED_PNG.replace("image/png", "image/webp")}"/>',
+            f'<use href="{EMBEDDED_PNG}"/>',
+            f'<rect style="fill:url({EMBEDDED_PNG})"/>',
+            '<filter><feImage href="https://example.com/image.png"/></filter>',
+        ):
+            with self.subTest(content=content), self.assertRaises(sync.SyncError):
+                sync.validate_static(f"<svg>{content}</svg>".encode(), "cover.svg")
 
     def test_redirect_validation_rejects_non_public_or_unlisted_hosts(self):
         for url in ("http://stylekit.top", "https://127.0.0.1", "https://evil.invalid", "https://u:p@stylekit.top", "https://stylekit.top:8443"):

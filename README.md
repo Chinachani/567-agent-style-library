@@ -66,4 +66,4 @@ python3 scripts/sync.py --check
 
 每条目录保留 `origin` 与 `provenance`，新增 `attribution`、`licenseUrl`，并内联 `567-ATTRIBUTION.md` 与 `567-LICENSE.txt` 两份资源。规范正文末尾也附带许可与 attribution，确保只拷贝 `DESIGN.md` 的客户端路径同样保留通知。CC-BY-4.0 条目保留原作者/来源链接、既有改编说明和许可链接；同步器附加自己所做的格式整理与镜像说明。参见 [ATTRIBUTION.md](ATTRIBUTION.md)。
 
-同步器只处理数据与静态资源，限制大小、数量、文件类型、路径及下载/重定向目标；不运行下载的代码，不抓取 community submissions、用户内容、上游应用源码或安装包。SVG 的脚本、事件属性、外部引用和实体声明被拒绝。原有参考 HTML/CSS 只作为文本资料存储，导入过程不执行它们。
+同步器只处理数据与静态资源，限制大小、数量、文件类型、路径及下载/重定向目标；不运行下载的代码，不抓取 community submissions、用户内容、上游应用源码或安装包。SVG 封面的 `image` 和 `feImage` 可以引用同一 SVG 中的片段，或内嵌能通过 Base64 与文件头校验的 PNG、JPEG、WebP；每次同步都会尝试镜像完整原图。SVG 的脚本、事件属性、外部引用和实体声明仍被拒绝。原有参考 HTML/CSS 只作为文本资料存储，导入过程不执行它们。
