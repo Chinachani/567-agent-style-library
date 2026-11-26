@@ -288,6 +288,16 @@ License: MIT (https://opensource.org/license/mit)
 Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
 
 
+# Liquid Glass — attribution
+
+Catalog source: https://github.com/openvetta/vetta-design-templates
+Upstream: https://github.com/0kzh/glisse
+Original reference: https://github.com/0kzh/glisse/tree/v0.6.0
+Prior adaptation: Spec, static preview, and Cove example authored by Grok Bot for Vetta. Layout follows Apple's Human Interface Guidelines for Liquid Glass (content stays in grouped lists; glass stays on controls). Control behavior follows Glisse 0.6.0 (commit 4922c852a6866ee9991d2f8c715bb1cfbe7aa2b9) by Kelvin Zhang, MIT. No Glisse or Apple asset is copied. demo.html is an original CSS preview. The app installs the npm package. This is not a SwiftUI project and not an Apple UI.
+License: MIT (https://opensource.org/license/mit)
+Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
+
+
 # Riso Press — attribution
 
 Catalog source: https://github.com/openvetta/vetta-design-templates
@@ -493,6 +503,16 @@ License: MIT (https://opensource.org/license/mit)
 Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
 
 
+# Minakari Enamel — attribution
+
+Catalog source: https://github.com/openvetta/vetta-design-templates
+Upstream: https://github.com/openvetta/vetta-design-templates
+Original reference: https://designbycurio.com/persian-minakari-enamel-isfahan
+Prior adaptation: Authored by Grok Bot. Original Minakari Enamel system for a local-first agent named Glost. An interface interpretation of the craft's color and line, not a traditional artifact and not a copy of a workshop plate. Mood only, kept out of the repo: Design by Curio, Persian Minakari enamel (https://designbycurio.com/persian-minakari-enamel-isfahan and https://designbycurio.com/learn/persian-minakari-enamel-isfahan), for a saturated cobalt field, warm gold frames, turquoise and vermilion floral cells, and a radial flower. Craft, for what the material is: Encyclopaedia Iranica, Enamel (https://www.iranicaonline.org/articles/enamel/) describes heat-fused glass colored with metal oxides; from the mid-17th century, champlevé and enamel painting on gold, copper, and silver, later with royal blue, turquoise, and floral designs on gold or opaque grounds. Encyclopaedia Isfahanica, Enameling (https://en.isfahanica.org/entry/enameling-minakari-minasazi/) says painted enamel is the predominant Iranian technique and Isfahan is a principal center; khane-bandi (cloisonné) is a separate technique made in Isfahan in recent years, not the historical default; cobalt blue and turquoise are characteristic oxide colors; copper is the common base today, with gold and silver for finer pieces. Iranica, Isfahan xiii. Crafts (https://www.iranicaonline.org/articles/isfahan-xiii-crafts/) and Visit Iran (https://www.visitiran.ir/handicraft/enamel-brilliant-art-fire-earth-and-furnaces) place the living painted-enamel workshops in Isfahan. The gold line here is a painted frame, not a claim that minakari is cloisonné or gold-wire work. No third-party assets, screenshots, logos, markup, or copied text.
+License: MIT (https://opensource.org/license/mit)
+Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
+
+
 # Coinbase — attribution
 
 Catalog source: https://github.com/openvetta/vetta-design-templates
@@ -525,6 +545,26 @@ Changes by 567 Agent Style Library: catalog normalization, mirrored resources an
 Catalog source: https://github.com/openvetta/vetta-design-templates
 Upstream: https://github.com/VoltAgent/awesome-design-md
 Prior adaptation: Vetta-adapted from awesome-design-md (MIT).
+License: MIT (https://opensource.org/license/mit)
+Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
+
+
+# Bauhaus Polka Dot — attribution
+
+Catalog source: https://github.com/openvetta/vetta-design-templates
+Upstream: https://github.com/openvetta/vetta-design-templates
+Original reference: https://www.moma.org/artists/399-herbert-bayer
+Prior adaptation: Authored by Grok Bot. Original Bauhaus Polka Dot system for Punkt, a local-first social app. The shell is warm and quiet; squares, bars, half circles, and quarter circles tile inside media, profile headers, and split-circle avatars. The polka scale is fine and fully opaque (4, 8, 12, 16), with one 64px red circle. The triangle stays out. Mood only, from the Bauhaus graphic workshop and from two counting traditions, not from a copied poster. Herbert Bayer's Universal alphabet (1925) is a lowercase geometric sans built from a limited set of forms; MoMA records it as the signature lowercase of the school (https://www.moma.org/artists/399-herbert-bayer) and the 2009 Inside/Out note shows the drawing eliminating uppercase (https://www.moma.org/explore/inside_out/2009/11/06/bauhaus-the-graphic-design-department-goes-back-to-school/). Kandinsky's 1923 Bauhaus questionnaire paired yellow with the triangle, red with the square, and blue with the circle (Centre Pompidou, via Google Arts & Culture: https://artsandculture.google.com/story/bauhaus-the-importance-of-shapes-the-centre-pompidou/OwURAJwcVUkTow). László Moholy-Nagy, who taught the preliminary course and the metal workshop from 1923, treated type and geometric form as one clear message (MoMA: https://www.moma.org/artists/4049-laszlo-moholy-nagy). Josef Albers's teaching, later written up as Interaction of Color, treats a color as a role beside its neighbor, which is why yellow here is a tile and an active tab, never small type. Quantity follows the Isotype rule stated by Otto Neurath: a greater number is more marks of the same size, not one enlarged mark (Isotype Revisited: https://isotyperevisited.org/2012/08/introduction.php; University of Vienna: https://isotype.univie.ac.at/en/abstract/). The unit is an original circle, not a Gerd Arntz pictogram. Contemporary dot grids are a measure, and they fail when the dots grow into wallpaper (https://freedesignmd.com/lexicon/dot-grid-texture). An orderly dot grid reads as structure; an irregular scatter reads as something else (AD Middle East: https://www.admiddleeast.com/story/trend-report-polka-dots-are-everywhere-from-the-runway-to-the-living-room-and-beyond). Palette, screens, and copy are original. No posters, photographs, font files, or marks.
+License: MIT (https://opensource.org/license/mit)
+Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
+
+
+# Interchange — attribution
+
+Catalog source: https://github.com/openvetta/vetta-design-templates
+Upstream: https://github.com/openvetta/vetta-design-templates
+Original reference: https://www.ltmuseum.co.uk/collections/stories/design/transforming-tube-map-harry-becks-iconic-design
+Prior adaptation: Authored by Grok Bot. Original Interchange system for Quay, a local-first transit board for the fictional city of Calder. Atmosphere only, from Harry Beck's diagrammatic map: the London Transport Museum records the 1931–1933 design as horizontal, vertical, and 45-degree lines, a simplified geography, station ticks in place of blobs, and, soon after, a ring for interchanges (https://www.ltmuseum.co.uk/collections/stories/design/transforming-tube-map-harry-becks-iconic-design and https://www.ltmuseum.co.uk/collections/stories/design/mapping-london-iconic-tube-map). Wayfinding tone only, from Massimo Vignelli, Joan Charysyn, and Bob Noorda at Unimark: the 1970–1972 New York subway diagram uses 45- and 90-degree routes and one color per service, and the 1970 Graphics Standards Manual sets a plain sans for signs (MoMA, https://www.moma.org/collection/works/89300; New York Transit Museum, https://www.nytransitmuseum.org/vignelli/). Calder, the line names Reed, Kiln, Vesper, Saffron, and Orchard, and the palette are invented. No official map, roundel, wordmark, line name, line color, or font file is included. The face is the platform UI stack, not a shipped Johnston or Helvetica file.
 License: MIT (https://opensource.org/license/mit)
 Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
 
