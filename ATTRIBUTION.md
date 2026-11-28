@@ -569,6 +569,16 @@ License: MIT (https://opensource.org/license/mit)
 Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
 
 
+# Dither Plate — attribution
+
+Catalog source: https://github.com/openvetta/vetta-design-templates
+Upstream: https://github.com/openvetta/vetta-design-templates
+Original reference: https://en.wikipedia.org/wiki/Ordered_dithering
+Prior adaptation: Authored by Grok Bot. Original Dither Plate system for Plate, a fictional print atelier. Atmosphere only, from Bayer ordered dither (B. E. Bayer, An optimum method for two-level rendition of continuous-tone pictures, IEEE International Conference on Communications, 1973; overview at https://en.wikipedia.org/wiki/Ordered_dithering), from early bitmap graphics, from the spot-color habit of risograph printing, from natural-history plates with marginal specimen notes, and from underground club posters that mix blackletter, roman, and mechanical letters. The moth Vespera selene, the mineral kerrite, and the kiln ibis are invented. Palette, sheets, and copy are original. No photographs, no scraped posters, no font files, and no third-party marks.
+License: MIT (https://opensource.org/license/mit)
+Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
+
+
 # 新野兽派 · StyleKit — attribution
 
 Catalog source: https://github.com/AnxForever/stylekit
