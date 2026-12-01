@@ -308,6 +308,15 @@ License: MIT (https://opensource.org/license/mit)
 Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
 
 
+# Brick Stage — attribution
+
+Catalog source: https://github.com/openvetta/vetta-design-templates
+Upstream: https://github.com/openvetta/vetta-design-templates
+Prior adaptation: Original system by Vetta, distilled from a Vetta release poster made in Vetta's design canvas. The sprite is the Vetta blob; bricks, coins and hearts are drawn for this system; no third-party game assets.
+License: MIT (https://opensource.org/license/mit)
+Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
+
+
 # Airbnb — attribution
 
 Catalog source: https://github.com/openvetta/vetta-design-templates
