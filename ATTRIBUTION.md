@@ -531,6 +531,15 @@ License: MIT (https://opensource.org/license/mit)
 Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
 
 
+# Phosphor Dither — attribution
+
+Catalog source: https://github.com/openvetta/vetta-design-templates
+Upstream: https://github.com/openvetta/vetta-design-templates
+Prior adaptation: Original system by Vetta, distilled from the Vetta 0.6.47 release card made in Vetta's design canvas; the figures are that release's measured canvas benchmarks. The ordered-dither look follows Bayer's 4x4 matrix and the dither-kit idea of dithered chart washes; no third-party code or images. The mascot is the Vetta blob. The demo embeds subsets of Archivo and Departure Mono, both under the SIL Open Font License 1.1.
+License: MIT (https://opensource.org/license/mit)
+Changes by 567 Agent Style Library: catalog normalization, mirrored resources and appended attribution/license notices; original style prose and tokens retained.
+
+
 # Shopify — attribution
 
 Catalog source: https://github.com/openvetta/vetta-design-templates
